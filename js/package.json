@@ -1,6 +1,6 @@
 {
   "name": "iris-assistant",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Iris, a mascot assistant for web apps: a little cat who answers from your guide and points at the interface",
   "license": "AGPL-3.0-only",
   "author": "Vlad Velykyi <contact@velikiy.dev>",
