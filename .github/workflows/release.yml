@@ -1,7 +1,8 @@
 name: Release
 
-# A tag like v0.1.0 publishes both packages at that version, with the PYPI_TOKEN and NPM_TOKEN secrets. The tag must
-# match the version in python/pyproject.toml and js/package.json.
+# A tag like v0.1.0 publishes both packages at that version through trusted publishing: PyPI and npm trust this
+# workflow in the pypi and npm environments, so no token is stored anywhere. The tag must match the version in
+# python/pyproject.toml and js/package.json.
 on:
   push:
     tags: ["v*"]
@@ -13,6 +14,9 @@ jobs:
   pypi:
     needs: check
     runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -20,14 +24,13 @@ jobs:
         run: test "v$(grep -m1 '^version' python/pyproject.toml | cut -d'"' -f2)" = "$GITHUB_REF_NAME"
       - run: uv build python --out-dir dist
       - uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          password: ${{ secrets.PYPI_TOKEN }}
-          # Attestations need trusted publishing; a token upload has none.
-          attestations: false
 
   npm:
     needs: check
     runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
     defaults:
       run:
         working-directory: js
@@ -35,7 +38,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # Trusted publishing needs npm 11.5 or newer, which Node 24 ships.
+          node-version: 24
           registry-url: https://registry.npmjs.org
           cache: npm
           cache-dependency-path: js/package-lock.json
@@ -44,5 +48,3 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
