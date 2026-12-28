@@ -23,7 +23,7 @@ export function httpTransport(base = '/api/assistant', init: RequestInit = {}): 
     return response;
   };
   return {
-    warmUp: () => post('/warm-up'),
+    open: () => post('/open'),
     async chat(request: ChatRequest, signal: AbortSignal) {
       const response = await post('/chat', request, signal);
       if (!response.body) throw new Error('Empty response');

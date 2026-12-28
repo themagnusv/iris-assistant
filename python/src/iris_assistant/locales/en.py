@@ -5,7 +5,6 @@ from ..games import board, free_cells, moves, numbers
 SCREEN = "[On screen now: {screen}]\n{question}"
 # How an earlier question's screenshot reads once the model no longer gets it.
 SCREENSHOT_MARK = "[screenshot]"
-HELLO = "Hi"
 TARGETS = "Interface elements you can highlight:"
 KNOWLEDGE = "Guide:"
 NO_MOVE = "{name} couldn't make a move"

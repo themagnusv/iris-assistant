@@ -49,7 +49,7 @@ export type GameReply = {
 };
 
 export interface Transport {
-  warmUp: () => Promise<unknown>;
+  open?: () => Promise<unknown>;
   chat: (request: ChatRequest, signal: AbortSignal) => Promise<ReadableStream<Uint8Array>>;
   game: (request: GameRequest) => Promise<GameReply | null>;
 }

@@ -92,11 +92,21 @@ def test_unconfigured_or_failing_model_is_unavailable():
         assistant(FakeModel(httpx.Response(500))).answer([{"role": "user", "content": "?"}])
 
 
-def test_warm_up_loads_the_model_with_a_one_token_answer_and_survives_a_missing_model(model):
-    assistant(model).warm_up()
-    assert [(body["max_tokens"], body["messages"][-1]["content"]) for _, body in model.requests] == [(1, "Привіт")]
-    assistant(FakeModel(httpx.Response(503))).warm_up()
-    unconfigured().warm_up()
+def test_prepare_loads_a_llama_cpp_model_without_a_token_and_never_raises():
+    model = FakeModel(httpx.Response(200, json={"tokens": []}))
+    OpenAIModel("http://llm.test/v1/", server="llama.cpp", transport=httpx.MockTransport(model)).prepare()
+    assert model.requests == [("http://llm.test/tokenize", {"content": ""})]
+    OpenAIModel(
+        "http://llm.test/v1", server="llama.cpp", transport=httpx.MockTransport(FakeModel(httpx.Response(503)))
+    ).prepare()
+    OpenAIModel(None, server="llama.cpp").prepare()
+
+
+def test_prepare_leaves_any_other_server_alone(model):
+    OpenAIModel("http://llm.test/v1", transport=httpx.MockTransport(model)).prepare()
+    assert model.requests == []
+    with pytest.raises(ValueError, match="Unknown model server"):
+        OpenAIModel("http://llm.test/v1", server="vllm")
 
 
 BOARD = ["x", None, None, None, "o", None, None, None, "x"]

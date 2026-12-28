@@ -70,5 +70,7 @@ def test_game_answers_with_iris_turn_and_checks_the_board_and_enabled_games():
     assert off.post("/api/assistant/game", json=turn).status_code == 422
 
 
-def test_warm_up_answers_at_once():
-    assert TestClient(create_app(assistant(FakeModel()))).post("/api/assistant/warm-up").status_code == 202
+def test_opening_the_chat_answers_at_once_and_spends_no_tokens():
+    model = FakeModel()
+    assert TestClient(create_app(assistant(model))).post("/api/assistant/open").status_code == 202
+    assert model.requests == []
