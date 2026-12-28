@@ -1,0 +1,135 @@
+:root {
+  --iris-accent: #7c6cf2;
+  --iris-accent-glow: rgba(124, 108, 242, 0.22);
+}
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #1f1d2b;
+  background: #f4f3f8;
+}
+.app {
+  display: flex;
+  height: 100vh;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 248px;
+  padding: 20px 16px;
+  background: #fff;
+  border-right: 1px solid #e7e5ef;
+}
+.brand {
+  margin: 0 4px 8px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand span {
+  color: #7c6cf2;
+}
+aside ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+aside li {
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: #4a4759;
+  font-size: 14px;
+}
+aside li.active {
+  background: #efedfd;
+  color: #1f1d2b;
+  font-weight: 600;
+}
+aside li small {
+  display: block;
+  margin-top: 2px;
+  color: #8b8899;
+  font-size: 12px;
+  font-weight: 400;
+}
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 32px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+header p {
+  margin: 4px 0 0;
+  color: #8b8899;
+  font-size: 13px;
+}
+textarea {
+  flex: 1;
+  padding: 20px 22px;
+  border: 1px solid #e7e5ef;
+  border-radius: 14px;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  resize: none;
+  outline: none;
+}
+.menu {
+  position: relative;
+}
+.menu-items {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #e7e5ef;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px -12px rgba(31, 29, 43, 0.25);
+}
+.menu-items button {
+  border: 0;
+  text-align: left;
+}
+.menu-items button:hover {
+  background: #f4f3f8;
+}
+button,
+input {
+  padding: 9px 12px;
+  border: 1px solid #e7e5ef;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+button {
+  cursor: pointer;
+}
+.primary {
+  border-color: #7c6cf2;
+  background: #7c6cf2;
+  color: #fff;
+  font-weight: 600;
+}

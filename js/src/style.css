@@ -1,0 +1,367 @@
+:where(:root) {
+  --iris-accent: #6d5dfc;
+  --iris-accent-glow: rgba(109, 93, 252, 0.22);
+  --iris-surface: #ffffff;
+  --iris-border: #e4e4ea;
+  --iris-text: #1d1d22;
+  --iris-muted: #6e6e7a;
+  --iris-soft: #f3f3f7;
+  --iris-primary: var(--iris-accent);
+  --iris-primary-ink: #ffffff;
+  --iris-shadow: 0 24px 48px -16px rgba(28, 26, 23, 0.18), 0 8px 16px -8px rgba(28, 26, 23, 0.08);
+  --iris-radius: 12px;
+  --iris-radius-sm: 8px;
+  --iris-font: 13px;
+  --iris-font-small: 11px;
+  --iris-font-large: 20px;
+  --iris-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --iris-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --iris-orb-center: rgba(255, 255, 255, 0.55);
+  --iris-orb-middle: rgba(236, 238, 243, 0.5);
+  --iris-orb-edge: rgba(196, 201, 212, 0.62);
+  --iris-orb-rim: rgba(20, 22, 26, 0.1);
+  --iris-orb-shine: rgba(255, 255, 255, 0.6);
+}
+.iris {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 50%;
+  transition: none;
+  will-change: transform;
+}
+.iris::before {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  backdrop-filter: blur(6px) saturate(1.2);
+}
+.iris.covered::before {
+  backdrop-filter: none;
+}
+.iris svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.iris:focus-visible {
+  outline: 2px solid var(--iris-accent);
+  outline-offset: 2px;
+}
+.iris-shadow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 49;
+  width: 56px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  filter: blur(5px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.iris-bubble,
+.iris-bar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 51;
+  background: var(--iris-surface);
+  border: 1px solid var(--iris-border);
+  box-shadow: var(--iris-shadow);
+  color: var(--iris-text);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s var(--iris-ease),
+    scale 0.2s var(--iris-ease-out);
+  scale: 0.96;
+}
+.iris-bubble.shown,
+.iris-bar.shown {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+}
+.iris-bubble.shown[data-flying],
+.iris-bar.shown[data-flying] {
+  opacity: 0;
+  scale: 0.96;
+  pointer-events: none;
+}
+.iris-bubble {
+  width: max-content;
+  max-width: 320px;
+  max-height: 280px;
+  overflow: auto;
+  padding: 10px 13px;
+  border-radius: var(--iris-radius);
+  font-size: var(--iris-font);
+  line-height: 1.5;
+}
+.iris-bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.iris-bubble.playing {
+  width: 280px;
+  max-height: none;
+  overflow: visible;
+}
+.iris-bubble.playing > p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 10px 13px;
+  border: 1px solid var(--iris-border);
+  border-radius: var(--iris-radius);
+  background: var(--iris-surface);
+  box-shadow: var(--iris-shadow);
+}
+.iris-bubble.playing > p:empty {
+  display: none;
+}
+.iris-bubble.playing .iris-game {
+  margin-top: 0;
+}
+.iris-bar {
+  display: flex;
+  gap: 6px;
+  width: 320px;
+  padding: 5px;
+  border-radius: 999px;
+}
+.iris-bar:focus-within {
+  border-color: var(--iris-accent);
+  box-shadow:
+    0 0 0 3px var(--iris-accent-glow),
+    var(--iris-shadow);
+}
+.iris-bar input,
+.iris-bar input:focus {
+  flex: 1;
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--iris-font);
+}
+.iris-bar .iris-close,
+.iris-bar .iris-attach {
+  background: transparent;
+  color: var(--iris-muted);
+}
+.iris-bar .iris-close:hover,
+.iris-bar .iris-attach:hover {
+  background: var(--iris-soft);
+  color: var(--iris-text);
+}
+.iris-bar button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--iris-primary);
+  color: var(--iris-primary-ink);
+}
+.iris-bar .iris-shot {
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--iris-soft);
+}
+.iris-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.iris-shot:hover img {
+  opacity: 0.5;
+}
+.iris-bar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.iris-home {
+  position: relative;
+  height: 52px;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+.iris-pillow {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 52px;
+  height: 14px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    color-mix(in srgb, var(--iris-accent) 35%, var(--iris-surface)),
+    color-mix(in srgb, var(--iris-accent) 18%, var(--iris-soft)) 70%
+  );
+  box-shadow:
+    inset 0 -2px 3px rgba(0, 0, 0, 0.12),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.iris-spotlight {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 48;
+  border-radius: var(--iris-radius-sm);
+  box-shadow:
+    0 0 0 3px var(--iris-accent),
+    0 0 0 9999px rgba(10, 10, 14, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--iris-ease);
+}
+.iris-progress {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: -4px 0 4px -6px;
+  color: var(--iris-muted);
+  font-size: var(--iris-font-small);
+  font-variant-numeric: tabular-nums;
+}
+.iris-step {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--iris-radius-sm);
+  background: transparent;
+  color: var(--iris-muted);
+  cursor: pointer;
+}
+.iris-step:hover:not(:disabled) {
+  background: var(--iris-soft);
+  color: var(--iris-text);
+}
+.iris-step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.iris-game {
+  margin-top: 10px;
+}
+.iris-board {
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  gap: 5px;
+  justify-content: center;
+}
+.iris-board button {
+  height: 46px;
+  padding: 0;
+  color: var(--iris-text);
+  cursor: pointer;
+  border: 1px solid var(--iris-border);
+  border-radius: var(--iris-radius-sm);
+  background: var(--iris-soft);
+  font-size: var(--iris-font-large);
+  font-weight: 700;
+  line-height: 1;
+}
+.iris-board button:hover:not(:disabled) {
+  border-color: var(--iris-accent);
+}
+.iris-board button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.iris-board .x {
+  color: var(--iris-accent);
+}
+.iris-board .o {
+  color: #e07a95;
+}
+.iris-board .won {
+  background: color-mix(in srgb, var(--iris-accent) 22%, var(--iris-soft));
+}
+.iris-game-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--iris-muted);
+  font-size: var(--iris-font);
+  font-variant-numeric: tabular-nums;
+}
+.iris-game-bar span {
+  flex: 1;
+}
+.iris-secondary {
+  padding: 6px 12px;
+  border: 1px solid var(--iris-border);
+  border-radius: 10px;
+  background: var(--iris-surface);
+  color: var(--iris-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.iris-secondary:hover:not(:disabled) {
+  border-color: var(--iris-muted);
+}
+.iris-secondary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.iris-chase {
+  position: fixed;
+  inset: 0;
+  z-index: 52;
+  cursor: none;
+}
+.iris-chase-hint {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 8px 16px;
+  border: 1px solid var(--iris-border);
+  border-radius: 999px;
+  background: var(--iris-surface);
+  box-shadow: var(--iris-shadow);
+  color: var(--iris-text);
+  font-size: var(--iris-font);
+  text-align: center;
+  pointer-events: none;
+}
+.iris-chase-hint small {
+  display: block;
+  color: var(--iris-muted);
+  font-size: var(--iris-font-small);
+}
+.iris-mouse {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 24px;
+  pointer-events: none;
+}

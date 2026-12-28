@@ -1,0 +1,37 @@
+[project]
+name = "iris-assistant"
+version = "0.1.0"
+description = "Iris, a mascot assistant for web apps: answers from your guide and points at the interface, step by step"
+readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Vlad Velykyi", email = "contact@velikiy.dev" }]
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27", "pydantic>=2.7"]
+
+[project.urls]
+Homepage = "https://github.com/themagnusv/iris-assistant"
+
+[project.optional-dependencies]
+server = ["fastapi>=0.110", "uvicorn>=0.29"]
+dev = ["pytest>=8", "ruff>=0.6", "fastapi>=0.110"]
+
+[project.scripts]
+iris-assistant = "iris_assistant.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/iris_assistant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

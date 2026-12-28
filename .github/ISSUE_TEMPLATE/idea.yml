@@ -1,0 +1,10 @@
+name: Idea
+description: Something Iris should do
+labels: [idea]
+body:
+  - type: textarea
+    attributes:
+      label: The idea
+      description: What should Iris do, and for whom? What do people do today without it?
+    validations:
+      required: true

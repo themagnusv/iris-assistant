@@ -1,0 +1,32 @@
+# Iris for the demo app in examples/demo. Run: iris-assistant examples/iris.toml
+[persona]
+app = "Notes"
+about = "a tiny note-taking app"
+name = "Iris"
+locale = "en"
+menus = ["More"]
+knowledge = "guide.md"
+rules = ["Notes are saved as you type; there is no Save button."]
+games = ["tic-tac-toe", "catch-mouse"]
+
+[targets]
+new-note = "the “New note” button at the top of the sidebar: starts an empty note"
+search = "the “Search notes” field in the sidebar: finds notes by their text"
+note-list = "the list of notes in the sidebar; a click opens a note"
+editor = "the note editor in the middle: the open note's title and text"
+more = "the “More” menu above the editor — only for the step “open the menu”; its items are export and delete"
+export = "the “Export as Markdown” item in the “More” menu: downloads the open note"
+delete = "the “Delete note” item in the “More” menu: removes the open note for good"
+
+[model]
+# Any OpenAI-compatible server: LM Studio, Ollama, llama.cpp, vLLM. IRIS_LLM_URL works too.
+url = "http://localhost:1234/v1"
+# model = "gemma-3-12b-it"
+# The key is read from this environment variable, never from the file.
+key_env = "IRIS_LLM_KEY"
+reasoning = "none"
+
+[server]
+history = 10
+answer_tokens = 800
+origins = ["http://localhost:5173"]
