@@ -25,6 +25,8 @@ url = "http://localhost:1234/v1"
 # The key is read from this environment variable, never from the file.
 key_env = "IRIS_LLM_KEY"
 reasoning = "none"
+# A llama.cpp server: Iris has it load the model when her chat opens, without spending a token.
+# server = "llama.cpp"
 
 [server]
 history = 10

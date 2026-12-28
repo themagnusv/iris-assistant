@@ -7,10 +7,11 @@ bodies are JSON. A failing model answers `503 {"error": "<message for people>"}`
 
 Whether a model is configured. Render `<Iris />` only when it is.
 
-## `POST {base}/warm-up` → `202`
+## `POST {base}/open` → `202`
 
-Has the model server load the model and read the guide, so the first question doesn't wait. Iris calls it when she
-wakes.
+Iris calls it when her chat opens. The server may have the model server load its model meanwhile, but only for free:
+the standalone server calls `model.prepare()`, which spends no tokens and does nothing for a server that can't load
+a model that way. A custom transport may leave `open` out.
 
 ## `POST {base}/chat` → NDJSON
 

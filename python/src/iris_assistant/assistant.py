@@ -6,16 +6,12 @@ as its highlight is known.
 """
 
 import json
-import logging
-import threading
 
 from pydantic_core import from_json
 
 from . import games
 from .model import AssistantUnavailable
 from .persona import MOODS
-
-logger = logging.getLogger("iris")
 
 
 class Assistant:
@@ -27,26 +23,10 @@ class Assistant:
         # The guide may fill much of the model's context; older turns are dropped first.
         self.history = history
         self.answer_tokens = answer_tokens
-        self._warming = threading.Lock()
 
     @property
     def available(self):
         return self.model.available
-
-    def warm_up(self):
-        """Has the model server load the model and read the guide, so the first question doesn't wait for either.
-
-        Iris calls it when she wakes; concurrent wake-ups share one request.
-        """
-        if not self.available or not self._warming.acquire(blocking=False):
-            return
-        try:
-            for _ in self._stream([{"role": "user", "content": self.persona.language.HELLO}], answer_tokens=1):
-                pass
-        except AssistantUnavailable as error:
-            logger.warning("Iris warm-up failed: %s", error.__cause__ or error)
-        finally:
-            self._warming.release()
 
     def answer(self, messages, screen=None):
         """Opens the model's stream (errors surface here, before any response is sent) and yields reply events.

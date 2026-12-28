@@ -1,6 +1,6 @@
 [project]
 name = "iris-assistant"
-version = "0.1.1"
+version = "0.2.0"
 description = "Iris, a mascot assistant for web apps: answers from your guide and points at the interface, step by step"
 readme = "README.md"
 license = "AGPL-3.0-only"

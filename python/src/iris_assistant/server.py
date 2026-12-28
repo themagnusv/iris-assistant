@@ -71,9 +71,10 @@ def create_app(assistant, prefix="/api/assistant", origins=(), log=None):
     def status():
         return {"available": assistant.available}
 
-    @app.post(prefix + "/warm-up", status_code=202)
-    def warm_up():
-        threading.Thread(target=assistant.warm_up, name="iris-warm-up", daemon=True).start()
+    @app.post(prefix + "/open", status_code=202)
+    def opened():
+        # The model loads while she greets; a server that can't load it for free is left alone.
+        threading.Thread(target=assistant.model.prepare, name="iris-prepare", daemon=True).start()
         return {"ok": True}
 
     @app.post(prefix + "/chat")

@@ -5,7 +5,6 @@ from ..games import board, free_cells, moves, numbers
 SCREEN = "[На екрані зараз: {screen}]\n{question}"
 # How an earlier question's screenshot reads once the model no longer gets it.
 SCREENSHOT_MARK = "[скріншот]"
-HELLO = "Привіт"
 TARGETS = "Елементи інтерфейсу, які можна підсвітити:"
 KNOWLEDGE = "Посібник:"
 NO_MOVE = "{name} не змогла походити"

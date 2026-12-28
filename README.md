@@ -116,7 +116,10 @@ for event in assistant.answer([{"role": "user", "content": "How do I export a no
 ```
 
 - `guide_text(html)` turns an HTML guide into the text she reads.
-- `assistant.warm_up()` loads the model before the first question; `assistant.play(turn)` answers a game turn.
+- `assistant.play(turn)` answers a game turn.
+- `OpenAIModel(url, server="llama.cpp")` can load the model when the chat opens, without spending a token: a llama.cpp
+  server started with `--sleep-idle-seconds` frees memory when idle and is ready again by the first question.
+  `model.prepare()` does it; for any other server it does nothing.
 - The browser sends only the new question with its conversation's id; you keep the conversation. `recorded(events,
   save)` hands you the finished steps, and `turn_messages(...)` turns a kept turn back into the messages that go
   before the next question. `create_app(assistant, log=...)` takes any log with `messages(conversation)` and
@@ -130,7 +133,7 @@ for event in assistant.answer([{"role": "user", "content": "How do I export a no
 
 | Prop | What it does |
 | --- | --- |
-| `transport` | `httpTransport(base, init)` or your own `{ warmUp, chat, game }` |
+| `transport` | `httpTransport(base, init)` or your own `{ chat, game, open? }` |
 | `name` | Her name in the interface, `Iris` by default |
 | `strings` | `en` (default), `uk` or your own |
 | `go` | Navigates to a target's page before she points at it; return `false` if unreachable |
@@ -140,6 +143,7 @@ for event in assistant.answer([{"role": "user", "content": "How do I export a no
 | `size` | Her size awake, 88 px by default |
 | `conversation` | The conversation she talks in, when your app keeps several; her own by default |
 | `onReply` | Called with each finished reply, e.g. to refresh your conversation list |
+| `onOpen` / `onClose` | Called when her chat opens and closes |
 
 `<IrisFace />` on its own draws her face, still — for chat avatars and the like.
 

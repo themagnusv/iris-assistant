@@ -42,6 +42,8 @@ export interface IrisProps {
   icons?: Partial<Icons>;
   conversation?: string;
   onReply?: (reply: Reply) => void;
+  onOpen?: () => void;
+  onClose?: () => void;
 }
 
 export function Iris({
@@ -55,6 +57,8 @@ export function Iris({
   icons,
   conversation,
   onReply,
+  onOpen,
+  onClose,
 }: IrisProps) {
   const icon = { ...ICONS, ...icons };
   const link = useRef(transport);
@@ -70,8 +74,8 @@ export function Iris({
   const parts = useRef<Parts>(new Map());
   const motion = useRef<IrisMotion | null>(null);
   const [own] = useState(() => crypto.randomUUID());
-  const talk = useRef({ conversation: conversation ?? own, onReply });
-  talk.current = { conversation: conversation ?? own, onReply };
+  const talk = useRef({ conversation: conversation ?? own, onReply, onOpen, onClose });
+  talk.current = { conversation: conversation ?? own, onReply, onOpen, onClose };
   const request = useRef<AbortController | null>(null);
   const generation = useRef(0);
   const holding = useRef(false);
@@ -106,6 +110,16 @@ export function Iris({
     },
     [],
   );
+
+  const opened = useRef(false);
+  useEffect(() => {
+    if (awake === opened.current) return;
+    opened.current = awake;
+    if (awake) {
+      link.current.open?.().catch(() => undefined);
+      talk.current.onOpen?.();
+    } else talk.current.onClose?.();
+  }, [awake]);
 
   useEffect(() => {
     if (
@@ -194,7 +208,6 @@ export function Iris({
     setAwake(true);
     setDozed(false);
     motion.current?.wake();
-    link.current.warmUp().catch(() => undefined);
     const mine = generation.current;
     window.setTimeout(() => {
       if (generation.current !== mine) return;
